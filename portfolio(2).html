@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Hafizh F. Qushoyyi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e; --gold-light: #e8d5a3;
+    --dark: #0a0a0a; --dark-2: #111111; --dark-3: #1a1a1a; --dark-4: #252525;
+    --text: #e8e0d5; --text-muted: #8a8070; --border: rgba(201,169,110,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; cursor: none; }
+
+  .cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+  .cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(201,169,110,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.15s ease; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 60px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(10,10,10,0.97) 0%, transparent 100%); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-decoration: none; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 120px 60px 80px; z-index: 2; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -1px; margin-bottom: 10px; }
+  .hero-name em { font-style: italic; color: var(--gold); display: block; font-size: 66px; }
+  .hero-role { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .hero-sub { font-size: 11px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 36px; }
+  .hero-desc { font-size: 14px; line-height: 1.85; color: var(--text-muted); max-width: 400px; margin-bottom: 44px; }
+  .hero-cta { display: flex; gap: 20px; align-items: center; }
+  .btn-primary { display: inline-block; padding: 14px 36px; border: 1px solid var(--gold); color: var(--dark); background: var(--gold); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { background: transparent; color: var(--gold); }
+  .btn-secondary { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
+  .btn-secondary:hover { color: var(--text); }
+  .btn-secondary::after { content: '→'; transition: transform 0.3s; }
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  .hero-right { position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .photo-area { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 72%; height: 92%; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--dark-3); overflow: hidden; cursor: pointer; }
+  .photo-area img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: grayscale(15%) contrast(1.05); display: none; position: absolute; inset: 0; }
+  .photo-area img.loaded { display: block; }
+  .photo-area::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--dark) 0%, transparent 30%); z-index: 1; pointer-events: none; }
+  .photo-area::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--dark) 0%, transparent 20%); z-index: 1; pointer-events: none; }
+  .photo-placeholder-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px; text-align: center; }
+  .photo-area img.loaded ~ .photo-placeholder-content { display: none; }
+  .photo-icon { width: 56px; height: 56px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .photo-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .photo-hint { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+  .photo-hint-sub { font-size: 11px; color: rgba(138,128,112,0.5); line-height: 1.6; }
+  .photo-upload-btn { margin-top: 8px; padding: 10px 24px; border: 1px solid var(--border); background: transparent; color: var(--gold); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .photo-upload-btn:hover { background: var(--dark-4); }
+  .hero-deco { position: absolute; top: 38%; right: 8%; width: 120px; height: 120px; border: 1px solid var(--border); transform: rotate(15deg); z-index: 0; }
+  .hero-number { position: absolute; right: 30px; bottom: 50px; font-family: 'Cormorant Garamond', serif; font-size: 110px; font-weight: 300; color: rgba(201,169,110,0.04); line-height: 1; z-index: 0; user-select: none; }
+
+  /* TICKER */
+  .ticker { background: var(--dark-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; overflow: hidden; }
+  .ticker-inner { display: flex; gap: 60px; animation: ticker 28s linear infinite; white-space: nowrap; }
+  .ticker-item { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; }
+  .ticker-dot { color: var(--gold); margin-right: 30px; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 110px 60px; }
+  .section-label { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 60px; display: flex; align-items: center; gap: 16px; }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border); }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: start; }
+  .about-heading { font-family: 'Cormorant Garamond', serif; font-size: 50px; font-weight: 300; line-height: 1.1; margin-bottom: 32px; }
+  .about-heading em { font-style: italic; color: var(--gold); }
+  .about-text { font-size: 14px; line-height: 1.9; color: var(--text-muted); margin-bottom: 16px; }
+  .about-contact-row { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .about-contact-item { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted); }
+  .about-contact-item span { color: var(--gold); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; width: 70px; flex-shrink: 0; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .stat-card { background: var(--dark-3); padding: 28px; border: 1px solid var(--border); }
+  .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); line-height: 1.6; }
+
+  /* SKILLS */
+  .skills-section { background: var(--dark-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .skill-group { background: var(--dark-3); padding: 40px; border: 1px solid var(--border); transition: background 0.3s; }
+  .skill-group:hover { background: var(--dark-4); }
+  .skill-group-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--gold); margin-bottom: 24px; }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .skill-list li { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 12px; }
+  .skill-list li::before { content: ''; width: 4px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+  /* SERTIFIKASI */
+  .cert-section { background: var(--dark); }
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .cert-card { background: var(--dark-2); border: 1px solid var(--border); padding: 36px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; transition: border-color 0.3s; }
+  .cert-card:hover { border-color: rgba(201,169,110,0.35); }
+  .cert-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 8px; line-height: 1.2; }
+  .cert-issuer { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .cert-desc { font-size: 12px; line-height: 1.75; color: var(--text-muted); }
+  .cert-file-area { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cert-upload-btn {
+    width: 80px; height: 96px; border: 1px dashed rgba(201,169,110,0.3);
+    background: var(--dark-3); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 6px; cursor: pointer; transition: all 0.3s; flex-shrink: 0;
+  }
+  .cert-upload-btn:hover { border-color: rgba(201,169,110,0.6); background: var(--dark-4); }
+  .cert-upload-btn svg { width: 20px; height: 20px; stroke: rgba(201,169,110,0.5); fill: none; stroke-width: 1.5; }
+  .cert-upload-btn p { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: rgba(201,169,110,0.5); text-align: center; line-height: 1.4; }
+  .cert-upload-btn.has-file { border-style: solid; border-color: rgba(201,169,110,0.5); }
+  .cert-upload-btn.has-file svg { stroke: var(--gold); }
+  .cert-upload-btn.has-file p { color: var(--gold); }
+  .cert-view-btn { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; display: none; text-align: center; }
+  .cert-view-btn.visible { display: block; }
+  .cert-input { display: none; }
+
+  /* PDF MODAL */
+  .pdf-modal { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; }
+  .pdf-modal.open { display: flex; }
+  .pdf-modal-inner { width: 90vw; max-width: 900px; height: 90vh; background: var(--dark-2); border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .pdf-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .pdf-modal-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--gold); }
+  .pdf-modal-close { background: none; border: 1px solid var(--border); color: var(--text-muted); width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .pdf-modal-close:hover { border-color: var(--gold); color: var(--gold); }
+  .pdf-modal-body { flex: 1; overflow: hidden; }
+  .pdf-modal-body iframe { width: 100%; height: 100%; border: none; }
+
+  /* EXPERIENCE — dengan kategori */
+  .exp-category { margin-bottom: 40px; }
+  .exp-category-title {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 2px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .exp-category-title::before { content: ''; width: 20px; height: 1px; background: var(--border); }
+  .exp-category-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .exp-type-badge {
+    display: inline-block; font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid var(--border); color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .exp-type-badge.org { border-color: rgba(201,169,110,0.3); color: var(--gold); }
+  .exp-type-badge.panitia { border-color: rgba(100,180,150,0.3); color: #64b496; }
+  .exp-type-badge.univ { border-color: rgba(120,150,200,0.3); color: #789ac8; }
+
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+  .exp-item { background: var(--dark-2); border: 1px solid var(--border); display: grid; grid-template-columns: 180px 1fr 150px; align-items: stretch; transition: border-color 0.3s; overflow: hidden; }
+  .exp-item:hover { border-color: rgba(201,169,110,0.35); }
+  .exp-main { padding: 32px; border-right: 1px solid var(--border); }
+  .exp-period { font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; line-height: 1.8; }
+  .exp-org-name { font-size: 10px; letter-spacing: 1px; color: rgba(201,169,110,0.4); text-transform: uppercase; margin-top: 6px; line-height: 1.6; }
+  .exp-content { padding: 32px; }
+  .exp-company { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 6px; line-height: 1.2; }
+  .exp-role { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .exp-desc { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-desc li { font-size: 12px; line-height: 1.75; color: var(--text-muted); display: flex; gap: 10px; }
+  .exp-desc li::before { content: '—'; color: var(--gold); flex-shrink: 0; font-size: 11px; margin-top: 1px; }
+
+  .exp-photo-slot {
+    background: var(--dark-3); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; cursor: pointer; transition: background 0.3s; position: relative; overflow: hidden; min-height: 160px;
+  }
+  .exp-photo-slot:hover { background: var(--dark-4); }
+  .exp-photo-slot img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: none; }
+  .exp-photo-slot img.loaded { display: block; }
+  .exp-photo-hint { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px; text-align: center; position: relative; z-index: 1; }
+  .exp-photo-slot img.loaded ~ .exp-photo-hint { display: none; }
+  .exp-photo-hint svg { width: 18px; height: 18px; stroke: rgba(201,169,110,0.35); fill: none; stroke-width: 1.5; }
+  .exp-photo-hint p { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: rgba(138,128,112,0.45); line-height: 1.7; }
+  .exp-photo-input { display: none; }
+
+  /* CONTACT */
+  .contact-section { background: var(--dark-2); border-top: 1px solid var(--border); }
+  .contact-inner { max-width: 700px; }
+  .contact-heading { font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 300; line-height: 1; margin-bottom: 28px; }
+  .contact-heading em { font-style: italic; color: var(--gold); }
+  .contact-text { font-size: 14px; line-height: 1.8; color: var(--text-muted); margin-bottom: 44px; }
+  .contact-links { display: flex; flex-direction: column; gap: 2px; }
+  .contact-link { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; background: var(--dark-3); border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: all 0.3s; gap: 16px; }
+  .contact-link:hover { border-color: rgba(201,169,110,0.4); background: var(--dark-4); }
+  .contact-link-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; width: 80px; }
+  .contact-link-value { font-size: 13px; color: var(--text); flex: 1; }
+  .contact-arrow { color: var(--gold); transition: transform 0.3s; flex-shrink: 0; }
+  .contact-link:hover .contact-arrow { transform: translateX(4px); }
+
+  footer { padding: 36px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 11px; letter-spacing: 2px; color: var(--text-muted); }
+  .footer-made { font-size: 11px; color: var(--text-muted); }
+  .footer-made span { color: var(--gold); }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PDF MODAL -->
+<div class="pdf-modal" id="pdfModal">
+  <div class="pdf-modal-inner">
+    <div class="pdf-modal-header">
+      <span class="pdf-modal-title" id="pdfModalTitle">Sertifikat</span>
+      <button class="pdf-modal-close" onclick="closePdfModal()">✕</button>
+    </div>
+    <div class="pdf-modal-body">
+      <iframe id="pdfFrame" src=""></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MHF</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#certifications">Sertifikasi</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Portofolio Profesional</div>
+    <h1 class="hero-name">
+      Muhammad Hafizh<br>
+      <em>Qushoyyi</em>
+    </h1>
+    <p class="hero-role">Investment Manager · Accounting Student</p>
+    <p class="hero-sub">Sebelas Maret University — FEB UNS</p>
+    <p class="hero-desc">Mahasiswa Akuntansi dengan fokus kuat pada analisis investasi dan pelaporan keuangan. Berpengalaman dalam manajemen portofolio, valuasi aset, dan analisis pasar modal.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hubungi Saya</a>
+      <a href="#experience" class="btn-secondary">Lihat Pengalaman</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-area" id="heroPhotoArea" onclick="document.getElementById('heroPhotoInput').click()">
+      <img id="heroImg" src="" alt="Muhammad Hafizh" />
+      <div class="photo-placeholder-content">
+        <div class="photo-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <p class="photo-hint">Foto Profil</p>
+        <p class="photo-hint-sub">Klik untuk menambahkan foto</p>
+        <button class="photo-upload-btn" onclick="event.stopPropagation(); document.getElementById('heroPhotoInput').click()">+ Upload Foto</button>
+      </div>
+    </div>
+    <input type="file" id="heroPhotoInput" accept="image/*" onchange="loadHeroPhoto(this)" />
+    <div class="hero-deco"></div>
+    <div class="hero-number">01</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Investment Analysis</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Financial Reporting</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Portfolio Management</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Stock Valuation</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Statistical Analysis</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>SAP Certified</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Capital Markets</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Excel Modeling</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Investment Analysis</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Financial Reporting</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Portfolio Management</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Stock Valuation</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Statistical Analysis</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>SAP Certified</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Capital Markets</span>
+    <span class="ticker-item"><span class="ticker-dot">✦</span>Excel Modeling</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label fade-up">01 — Tentang Saya</div>
+  <div class="about-grid">
+    <div class="fade-up">
+      <h2 class="about-heading">Analis investasi<br>yang <em>berdedikasi</em></h2>
+      <p class="about-text">Saya adalah mahasiswa Akuntansi Universitas Sebelas Maret dengan fokus mendalam pada analisis investasi dan pelaporan keuangan. Memiliki rekam jejak yang terbukti dalam manajemen portofolio dan organisasi pasar modal kampus.</p>
+      <p class="about-text">Terampil dalam valuasi aset, analisis data statistik, dan pemodelan Excel tingkat lanjut. Mampu mengintegrasikan standar akuntansi dengan wawasan investasi strategis untuk mendukung pengambilan keputusan yang akurat dan berintegritas tinggi.</p>
+      <div class="about-contact-row">
+        <div class="about-contact-item"><span>Telepon</span>089696909169</div>
+        <div class="about-contact-item"><span>Email</span>hafizhqusoyi@gmail.com</div>
+        <div class="about-contact-item"><span>Lokasi</span>Giriwono, Wonogiri</div>
+        <div class="about-contact-item"><span>Kampus</span>Sebelas Maret University — FEB</div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Tahun di Investor Club</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Posisi Organisasi & Kepanitiaan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">SAP</div>
+          <div class="stat-label">Certified Application Associate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">UNS</div>
+          <div class="stat-label">Akuntansi — FEB 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label fade-up">02 — Keahlian</div>
+  <div class="skills-grid">
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Hard Skills</div>
+      <ul class="skill-list">
+        <li>Accounting Standards Proficiency</li>
+        <li>Financial Statement Preparation</li>
+        <li>Financial Statement Analysis</li>
+        <li>Stock &amp; Asset Valuation</li>
+        <li>Data &amp; Statistical Analysis</li>
+        <li>Advanced Excel Modeling</li>
+        <li>Fundamental &amp; Technical Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Soft Skills</div>
+      <ul class="skill-list">
+        <li>High Attention to Detail</li>
+        <li>Effective Communication</li>
+        <li>Time Management</li>
+        <li>Analytical Ability</li>
+        <li>Emotional Discipline</li>
+        <li>Leadership &amp; Team Coordination</li>
+        <li>Problem Solving</li>
+      </ul>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-title">Tools &amp; Platform</div>
+      <ul class="skill-list">
+        <li>Microsoft Excel (Advanced)</li>
+        <li>SAP Application</li>
+        <li>Statistical Research Tools</li>
+        <li>Financial Database Management</li>
+        <li>Market Research Tools</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label fade-up">03 — Pengalaman</div>
+
+  <!-- ORGANISASI -->
+  <div class="exp-category fade-up">
+    <div class="exp-category-title">Organisasi</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-main">
+          <div class="exp-type-badge org">Organisasi</div>
+          <div class="exp-period">Jan 2026<br>Sekarang</div>
+          <div class="exp-org-name">Investor Club<br>FEB UNS</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-company">Investor Club FEB UNS</div>
+          <div class="exp-role">Investment Manager</div>
+          <ul class="exp-desc">
+            <li>Memimpin tim dalam riset pasar dan analisis fundamental untuk strategi investasi organisasi.</li>
+            <li>Mengawasi manajemen portofolio dan memastikan valuasi aset sesuai standar industri keuangan.</li>
+            <li>Mempresentasikan laporan kinerja investasi periodik dan outlook pasar kepada pemangku kepentingan.</li>
+          </ul>
+        </div>
+        <div class="exp-photo-slot" onclick="triggerExpPhoto(this)">
+          <img src="" alt="" /><div class="exp-photo-hint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>Tambah<br>Foto</p></div>
+          <input type="file" class="exp-photo-input" accept="image/*" onchange="loadExpPhoto(this)" />
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-main">
+          <div class="exp-type-badge org">Organisasi</div>
+          <div class="exp-period">Jan 2025<br>Des 2025</div>
+          <div class="exp-org-name">Investor Club<br>FEB UNS</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-company">Investor Club FEB UNS</div>
+          <div class="exp-role">Staff of Investment</div>
+          <ul class="exp-desc">
+            <li>Melakukan analisis teknikal dan fundamental untuk rekomendasi saham berbasis data.</li>
+            <li>Menyiapkan laporan keuangan organisasi dengan standar akuntansi yang komprehensif.</li>
+            <li>Mengelola database riset menggunakan alat statistik untuk proyeksi pasar.</li>
+          </ul>
+        </div>
+        <div class="exp-photo-slot" onclick="triggerExpPhoto(this)">
+          <img src="" alt="" /><div class="exp-photo-hint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>Tambah<br>Foto</p></div>
+          <input type="file" class="exp-photo-input" accept="image/*" onchange="loadExpPhoto(this)" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- KEPANITIAAN -->
+  <div class="exp-category fade-up">
+    <div class="exp-category-title">Kepanitiaan</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-main">
+          <div class="exp-type-badge panitia">Kepanitiaan</div>
+          <div class="exp-period">Jan 2026<br>Sekarang</div>
+          <div class="exp-org-name">Smartvest<br>2026</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-company">Smartvest 2026</div>
+          <div class="exp-role">Steering Committee</div>
+          <ul class="exp-desc">
+            <li>Memberikan arahan strategis dan kontrol kualitas untuk kompetisi investasi dan seminar berskala besar.</li>
+            <li>Mengelola penilaian risiko dan menyelesaikan tantangan operasional selama persiapan acara.</li>
+          </ul>
+        </div>
+        <div class="exp-photo-slot" onclick="triggerExpPhoto(this)">
+          <img src="" alt="" /><div class="exp-photo-hint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>Tambah<br>Foto</p></div>
+          <input type="file" class="exp-photo-input" accept="image/*" onchange="loadExpPhoto(this)" />
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-main">
+          <div class="exp-type-badge panitia">Kepanitiaan</div>
+          <div class="exp-period">Jan 2025<br>Des 2025</div>
+          <div class="exp-org-name">Smartvest<br>2025</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-company">Smartvest 2025</div>
+          <div class="exp-role">Staff Event</div>
+          <ul class="exp-desc">
+            <li>Mengkoordinasikan aspek logistik dan operasional untuk memastikan pelaksanaan acara yang efisien.</li>
+            <li>Berkolaborasi dengan mitra eksternal dan pembicara untuk merancang agenda acara yang menarik.</li>
+          </ul>
+        </div>
+        <div class="exp-photo-slot" onclick="triggerExpPhoto(this)">
+          <img src="" alt="" /><div class="exp-photo-hint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>Tambah<br>Foto</p></div>
+          <input type="file" class="exp-photo-input" accept="image/*" onchange="loadExpPhoto(this)" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIVERSITAS -->
+  <div class="exp-category fade-up">
+    <div class="exp-category-title">Universitas</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-main">
+          <div class="exp-type-badge univ">Universitas</div>
+          <div class="exp-period">2024<br>Sekarang</div>
+          <div class="exp-org-name">Sebelas Maret<br>University</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-company">Universitas Sebelas Maret</div>
+          <div class="exp-role">S1 Akuntansi — Fakultas Ekonomi dan Bisnis</div>
+          <ul class="exp-desc">
+            <li>Program studi Akuntansi dengan fokus pada analisis keuangan, standar akuntansi internasional, dan pasar modal.</li>
+            <li>Aktif dalam organisasi dan kepanitiaan investasi kampus sejak semester pertama.</li>
+          </ul>
+        </div>
+        <div class="exp-photo-slot" onclick="triggerExpPhoto(this)">
+          <img src="" alt="" /><div class="exp-photo-hint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><p>Tambah<br>Foto</p></div>
+          <input type="file" class="exp-photo-input" accept="image/*" onchange="loadExpPhoto(this)" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- SERTIFIKASI -->
+<section id="certifications" class="cert-section">
+  <div class="section-label fade-up">04 — Sertifikasi</div>
+  <div class="cert-grid">
+
+    <div class="cert-card fade-up">
+      <div>
+        <div class="cert-name">SAP Certified Application Associate</div>
+        <div class="cert-issuer">SAP SE</div>
+        <p class="cert-desc">Sertifikasi resmi SAP yang membuktikan kompetensi dalam sistem ERP. Mengintegrasikan kemampuan SAP dengan standar akuntansi untuk pelaporan keuangan yang akurat dan efisien.</p>
+      </div>
+      <div class="cert-file-area">
+        <div class="cert-upload-btn" id="certBtn0" onclick="document.getElementById('certInput0').click()">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <p>Upload<br>PDF</p>
+        </div>
+        <button class="cert-view-btn" id="certViewBtn0" onclick="openPdfModal('certInput0', 'SAP Certified Application Associate')">Lihat PDF ↗</button>
+        <input type="file" class="cert-input" id="certInput0" accept="application/pdf,image/*" onchange="certFileLoaded(this, 0)" />
+      </div>
+    </div>
+
+    <!-- Slot sertifikasi kosong untuk ditambah -->
+    <div class="cert-card fade-up" style="border-style: dashed; opacity: 0.5; align-items: center;">
+      <div>
+        <div class="cert-name" style="color: var(--text-muted); font-size: 18px;">Sertifikasi Berikutnya</div>
+        <div class="cert-issuer">— tambahkan sertifikat baru di sini —</div>
+        <p class="cert-desc">Salin blok &lt;div class="cert-card"&gt; di atas untuk menambahkan sertifikasi baru ke portofolio ini.</p>
+      </div>
+      <div class="cert-file-area">
+        <div class="cert-upload-btn" style="opacity: 0.4;">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <p>Tambah<br>Baru</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="section-label fade-up">05 — Kontak</div>
+    <h2 class="contact-heading fade-up">Mari<br><em>Berkolaborasi</em></h2>
+    <p class="contact-text fade-up">Terbuka untuk peluang magang, kolaborasi riset, proyek analisis investasi, atau diskusi seputar pasar modal dan akuntansi. Jangan ragu menghubungi saya.</p>
+    <div class="contact-links fade-up">
+      <a href="tel:089696909169" class="contact-link">
+        <span class="contact-link-label">Telepon</span>
+        <span class="contact-link-value">089696909169</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="mailto:hafizhqusoyi@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">hafizhqusoyi@gmail.com</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://www.instagram.com/qu5h0yyi?igsh=MXFoN2pxcHE3dGtjOA==" target="_blank" class="contact-link">
+        <span class="contact-link-label">Instagram</span>
+        <span class="contact-link-value">@qu5h0yyi</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/muhammad-hafizh-fadhlurrohman-qushoyyi-35442a377?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">M. Hafizh Fadhlurrohman Qushoyyi</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Lokasi</span>
+        <span class="contact-link-value">Giriwono, Wonogiri — Jawa Tengah</span>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">© 2025 — Muhammad Hafizh Fadhlurrohman Qushoyyi</p>
+  <p class="footer-made">Investor · Analyst · <span>UNS</span></p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+  (function a(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(a); })();
+  document.querySelectorAll('a,button,.exp-photo-slot,.photo-area,.cert-upload-btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.style.transform='translate(-50%,-50%) scale(1.6)');
+    el.addEventListener('mouseleave',()=>ring.style.transform='translate(-50%,-50%) scale(1)');
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, {threshold:0.08});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+  // Hero photo
+  function loadHeroPhoto(input){
+    if(!input.files||!input.files[0]) return;
+    const r=new FileReader();
+    r.onload=e=>{ const img=document.getElementById('heroImg'); img.src=e.target.result; img.classList.add('loaded'); };
+    r.readAsDataURL(input.files[0]);
+  }
+
+  // Exp photo
+  function triggerExpPhoto(slot){ slot.querySelector('.exp-photo-input').click(); }
+  function loadExpPhoto(input){
+    if(!input.files||!input.files[0]) return;
+    const slot=input.closest('.exp-photo-slot');
+    const r=new FileReader();
+    r.onload=e=>{ const img=slot.querySelector('img'); img.src=e.target.result; img.classList.add('loaded'); };
+    r.readAsDataURL(input.files[0]);
+  }
+
+  // Cert PDF/image
+  const certFiles = {};
+  function certFileLoaded(input, idx){
+    if(!input.files||!input.files[0]) return;
+    const file=input.files[0];
+    const url=URL.createObjectURL(file);
+    certFiles[idx]={url, name: file.name, type: file.type};
+    const btn=document.getElementById('certBtn'+idx);
+    btn.classList.add('has-file');
+    btn.querySelector('p').textContent='PDF Siap';
+    const vBtn=document.getElementById('certViewBtn'+idx);
+    vBtn.classList.add('visible');
+  }
+
+  // PDF Modal
+  function openPdfModal(inputId, title){
+    const idx=inputId.replace('certInput','');
+    const f=certFiles[idx];
+    if(!f){ alert('Belum ada file yang diupload.'); return; }
+    document.getElementById('pdfModalTitle').textContent=title;
+    const frame=document.getElementById('pdfFrame');
+    if(f.type==='application/pdf'){
+      frame.src=f.url;
+    } else {
+      frame.srcdoc='<img src="'+f.url+'" style="width:100%;height:auto;" />';
+    }
+    document.getElementById('pdfModal').classList.add('open');
+  }
+  function closePdfModal(){
+    document.getElementById('pdfModal').classList.remove('open');
+    document.getElementById('pdfFrame').src='';
+  }
+  document.getElementById('pdfModal').addEventListener('click',function(e){
+    if(e.target===this) closePdfModal();
+  });
+</script>
+</body>
+</html>
